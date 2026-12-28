@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#176b55">
+<title>Itz there — Learn. Play. Grow.</title>
+<style>
+:root{--green:#176b55;--green2:#dff5e9;--ink:#18231f;--muted:#62716a;--paper:#f6faf7;--white:#fff;--gold:#ffd166;--line:#e2ebe5}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+header{background:var(--green);color:white;padding:18px 16px 24px;border-radius:0 0 24px 24px}
+.top{max-width:980px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-weight:900;font-size:1.25rem;letter-spacing:-.5px}.tag{font-size:.85rem;opacity:.9}
+main{max-width:980px;margin:auto;padding:18px 14px 44px}.hero{padding:20px 2px 10px}.hero h1{font-size:clamp(1.9rem,7vw,3rem);line-height:1.08;margin:0 0 10px;letter-spacing:-1px}.hero p{color:var(--muted);max-width:650px;margin:0 0 18px}
+.pill{display:inline-block;background:var(--gold);color:#3a2b00;border-radius:99px;padding:5px 10px;font-weight:800;font-size:.75rem;margin-bottom:10px}
+nav{display:flex;gap:8px;overflow:auto;padding:8px 0 14px;scrollbar-width:none}nav button{white-space:nowrap;border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;padding:10px 14px;font-weight:700;cursor:pointer}nav button.active{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:0 4px 18px #173d2910}.card h2,.card h3{margin:0 0 7px}.card p{color:var(--muted);margin:0 0 12px}.emoji{font-size:1.8rem}.btn{background:var(--green);color:white;border:0;border-radius:12px;padding:11px 14px;font-weight:800;cursor:pointer}.btn.secondary{background:var(--green2);color:var(--green)}.btn:focus,button:focus,input:focus{outline:3px solid #f2bd38;outline-offset:2px}
+section[hidden]{display:none}.section-title{margin:12px 0 14px;font-size:1.35rem}.muted{color:var(--muted)}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.answer{display:block;width:100%;text-align:left;border:1px solid var(--line);background:white;border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;font-weight:650}.answer:hover{border-color:var(--green)}.feedback{min-height:28px;font-weight:800;margin:10px 0}.progress{height:9px;background:#e8eee9;border-radius:99px;overflow:hidden;margin:10px 0 16px}.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}.big{font-size:2rem;font-weight:900}.word{letter-spacing:5px;font-size:1.5rem;font-weight:900;margin:12px 0}.letter-grid{display:grid;grid-template-columns:repeat(7,minmax(30px,1fr));gap:5px;margin:12px 0}.letter-grid button{padding:9px 0;border-radius:9px;border:1px solid var(--line);background:white;font-weight:800}.letter-grid button:disabled{opacity:.35}.small{font-size:.88rem}.footer{color:var(--muted);font-size:.85rem;text-align:center;margin-top:30px}
+input{font:inherit;border:1px solid var(--line);border-radius:10px;padding:10px;max-width:100%}
+</style>
+</head>
+<body>
+<header><div class="top"><div><div class="brand">🌱 Itz there</div><div class="tag">Learn. Play. Grow.</div></div><div class="tag">Free for everyone</div></div></header>
+<main>
+<div class="hero"><span class="pill">FIRST WORKING VERSION</span><h1>A little learning.<br>A lot of discovery.</h1><p>Explore school subjects, practise what you know, and take a quick game break. This starter version works right in your browser and is free to use.</p></div>
+<nav aria-label="Main sections">
+<button class="active" data-tab="home">🏠 Home</button><button data-tab="learn">📚 Learn</button><button data-tab="quiz">🧠 Quick quiz</button><button data-tab="games">🎮 Games</button><button data-tab="progress">⭐ My progress</button>
+</nav>
+<section id="home">
+<h2 class="section-title">Choose your next step</h2><div class="grid">
+<div class="card"><div class="emoji">📖</div><h3>Learn something</h3><p>Short, beginner-friendly notes across four subjects.</p><button class="btn" data-go="learn">Explore subjects</button></div>
+<div class="card"><div class="emoji">🧠</div><h3>Test yourself</h3><p>Try a quick quiz and get instant feedback.</p><button class="btn" data-go="quiz">Start a quiz</button></div>
+<div class="card"><div class="emoji">🎯</div><h3>Take a game break</h3><p>Play a simple word game while practising focus.</p><button class="btn" data-go="games">Play now</button></div>
+<div class="card"><div class="emoji">⭐</div><h3>See your progress</h3><p>Your quiz points are saved on this device.</p><button class="btn" data-go="progress">View progress</button></div>
+</div></section>
+<section id="learn" hidden><h2 class="section-title">Learning corner</h2><p class="muted">Choose a subject to read a short lesson.</p><div class="grid">
+<div class="card"><div class="emoji">✍️</div><h3>English</h3><p>A noun names a person, place, animal, or thing. Examples: teacher, Ghana, cat, book. A sentence begins with a capital letter and usually ends with punctuation.</p><button class="btn secondary" onclick="showLesson('English','A noun names a person, place, animal, or thing. Examples: teacher, Ghana, cat, book. A sentence begins with a capital letter and usually ends with punctuation.')">Review lesson</button></div>
+<div class="card"><div class="emoji">➗</div><h3>Mathematics</h3><p>A fraction shows part of a whole. In 3/4, the bottom number (4) tells how many equal parts make the whole; the top number (3) tells how many parts we mean.</p><button class="btn secondary" onclick="showLesson('Mathematics','A fraction shows part of a whole. In 3/4, the bottom number (4) tells how many equal parts make the whole; the top number (3) tells how many parts we mean.')">Review lesson</button></div>
+<div class="card"><div class="emoji">🔬</div><h3>Science</h3><p>Living things need resources to survive. Plants usually need light, water, air, nutrients, and suitable conditions to grow.</p><button class="btn secondary" onclick="showLesson('Science','Living things need resources to survive. Plants usually need light, water, air, nutrients, and suitable conditions to grow.')">Review lesson</button></div>
+<div class="card"><div class="emoji">🌍</div><h3>Social Studies</h3><p>A community is a group of people who live in the same area or share common interests. People can help their community by keeping it clean and respecting others.</p><button class="btn secondary" onclick="showLesson('Social Studies','A community is a group of people who live in the same area or share common interests. People can help their community by keeping it clean and respecting others.')">Review lesson</button></div>
+</div><div id="lesson-box" class="card" hidden style="margin-top:14px"><h3 id="lesson-title"></h3><p id="lesson-text"></p><button class="btn" onclick="document.getElementById('lesson-box').hidden=true">Close lesson</button></div></section>
+<section id="quiz" hidden><h2 class="section-title">Quick quiz</h2><div class="card"><div class="row" style="justify-content:space-between"><span class="muted" id="quiz-subject">Mixed subjects</span><span class="muted" id="quiz-count">Question 1 of 5</span></div><div class="progress"><span id="quiz-progress"></span></div><h3 id="question">Loading question…</h3><div id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button class="btn" id="next-question" hidden>Next question</button><div id="quiz-result" hidden></div></div></section>
+<section id="games" hidden><h2 class="section-title">Game zone</h2><div class="card"><div class="emoji">🔤</div><h3>Hangman: guess the word</h3><p>Guess the hidden learning-related word one letter at a time. You have 6 wrong guesses.</p><div class="big" id="hangman-drawing">❤️❤️❤️❤️❤️❤️</div><div class="word" id="hangman-word"></div><p id="hangman-hint" class="muted"></p><div class="letter-grid" id="letters"></div><div class="feedback" id="hangman-message" aria-live="polite"></div><button class="btn" id="new-word">New word</button></div><p class="small muted">More games—crossword, Sudoku, chess, Ludo, checkers and multiplayer—can be added in later versions.</p></section>
+<section id="progress" hidden><h2 class="section-title">My progress</h2><div class="grid"><div class="card"><div class="emoji">🏆</div><p>Total quiz points</p><div class="big" id="points">0</div></div><div class="card"><div class="emoji">✅</div><p>Correct answers</p><div class="big" id="correct-total">0</div></div><div class="card"><div class="emoji">📅</div><p>Quizzes completed</p><div class="big" id="quizzes-total">0</div></div></div><p class="muted small">Progress is saved only in this browser on this device. It is not an online account yet.</p><button class="btn secondary" id="reset-progress">Reset progress</button></section>
+<div class="footer">Itz there • Version 1.0 • Free to learn, free to play</div>
+</main>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+function goTab(name){tabs.forEach(b=>b.classList.toggle('active',b.dataset.tab===name));document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==name);window.scrollTo({top:0,behavior:'smooth'});if(name==='quiz'&&!quizStarted)startQuiz();if(name==='games'&&!word)nextWord();if(name==='progress')renderProgress();}
+tabs.forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.tab)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>goTab(b.dataset.go)));
+window.showLesson=(title,content)=>{document.getElementById('lesson-title').textContent=title;document.getElementById('lesson-text').textContent=content;document.getElementById('lesson-box').hidden=false;document.getElementById('lesson-box').scrollIntoView({behavior:'smooth',block:'nearest'});};
+const questions=[
+{subject:'English',q:'Which word is a noun?',a:['Quickly','Teacher','Beautiful'],c:1,why:'A teacher is a person, so “teacher” is a noun.'},
+{subject:'Mathematics',q:'What is 7 + 5?',a:['10','11','12'],c:2,why:'7 + 5 = 12.'},
+{subject:'Science',q:'Which do most green plants need to make food?',a:['Sunlight','Plastic','Sand only'],c:0,why:'Plants use light energy to make food through photosynthesis.'},
+{subject:'Social Studies',q:'Which action helps keep a community clean?',a:['Throwing rubbish in drains','Using a rubbish bin','Littering the street'],c:1,why:'Putting rubbish in a bin helps keep shared spaces clean.'},
+{subject:'English',q:'Which mark usually ends a question?',a:['?','!',';'],c:0,why:'A question mark (?) usually ends a direct question.'},
+{subject:'Mathematics',q:'What is half of 20?',a:['5','10','15'],c:1,why:'20 divided by 2 equals 10.'},
+{subject:'Science',q:'Which part of a plant usually absorbs water from soil?',a:['Flower','Roots','Fruit'],c:1,why:'Roots absorb water and minerals from the soil.'},
+{subject:'Social Studies',q:'Ghana is on which continent?',a:['Asia','Africa','Europe'],c:1,why:'Ghana is a country in West Africa.'}
+];
+let quiz=[],qi=0,score=0,answered=false,quizStarted=false;
+const getStats=()=>{try{return JSON.parse(localStorage.getItem('itzthereStats'))||{points:0,correct:0,quizzes:0}}catch(e){return{points:0,correct:0,quizzes:0}}};
+function saveStats(s){try{localStorage.setItem('itzthereStats',JSON.stringify(s))}catch(e){}}
+function startQuiz(){quizStarted=true;quiz=[...questions].sort(()=>Math.random()-.5).slice(0,5);qi=0;score=0;renderQuestion();}
+function renderQuestion(){answered=false;const q=quiz[qi];document.getElementById('quiz-subject').textContent=q.subject;document.getElementById('quiz-count').textContent=`Question ${qi+1} of ${quiz.length}`;document.getElementById('quiz-progress').style.width=`${qi/quiz.length*100}%`;document.getElementById('question').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('next-question').hidden=true;document.getElementById('quiz-result').hidden=true;const area=document.getElementById('answers');area.innerHTML='';q.a.forEach((a,i)=>{const b=document.createElement('button');b.className='answer';b.textContent=`${String.fromCharCode(65+i)}. ${a}`;b.onclick=()=>chooseAnswer(i);area.appendChild(b);});}
+function chooseAnswer(i){if(answered)return;answered=true;const q=quiz[qi],buttons=[...document.querySelectorAll('#answers button')];buttons.forEach((b,j)=>{b.disabled=true;if(j===q.c)b.style.borderColor='#176b55';});const f=document.getElementById('feedback');if(i===q.c){score++;f.textContent='Correct! '+q.why;f.style.color='#176b55';}else{f.textContent='Not quite. '+q.why;f.style.color='#9b3d2c';}document.getElementById('next-question').hidden=false;document.getElementById('next-question').textContent=qi===quiz.length-1?'Finish quiz':'Next question';}
+document.getElementById('next-question').onclick=()=>{if(qi<quiz.length-1){qi++;renderQuestion()}else{const s=getStats();s.points+=score*10;s.correct+=score;s.quizzes++;saveStats(s);document.getElementById('quiz-progress').style.width='100%';document.getElementById('question').textContent='Quiz complete!';document.getElementById('answers').innerHTML='';document.getElementById('feedback').textContent=`You got ${score} out of ${quiz.length} correct and earned ${score*10} points.`;document.getElementById('next-question').hidden=true;const r=document.getElementById('quiz-result');r.hidden=false;r.innerHTML='<button class="btn secondary" id="try-again">Try another quiz</button>';document.getElementById('try-again').onclick=startQuiz;quizStarted=true;}};
+function renderProgress(){const s=getStats();document.getElementById('points').textContent=s.points;document.getElementById('correct-total').textContent=s.correct;document.getElementById('quizzes-total').textContent=s.quizzes;}
+document.getElementById('reset-progress').onclick=()=>{if(confirm('Reset all quiz progress on this device?')){saveStats({points:0,correct:0,quizzes:0});renderProgress();}};
+const words=[{w:'FRACTION',h:'A number that represents part of a whole.'},{w:'PLANET',h:'A large object that orbits a star.'},{w:'COMMUNITY',h:'People living in or sharing an area.'},{w:'SENTENCE',h:'Words that express a complete thought.'},{w:'SCIENCE',h:'The study of the natural world.'},{w:'GHANA',h:'A country in West Africa.'}];
+let word='',hint='',guessed=[],wrong=0;
+function nextWord(){const item=words[Math.floor(Math.random()*words.length)];word=item.w;hint=item.h;guessed=[];wrong=0;document.getElementById('hangman-hint').textContent='Hint: '+hint;renderWord();renderLetters();document.getElementById('hangman-message').textContent='';}
+function renderWord(){document.getElementById('hangman-word').textContent=[...word].map(c=>guessed.includes(c)?c:'_').join(' ');document.getElementById('hangman-drawing').textContent='❤️'.repeat(6-wrong)+'🖤'.repeat(wrong);}
+function renderLetters(){const area=document.getElementById('letters');area.innerHTML='';'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').forEach(c=>{const b=document.createElement('button');b.textContent=c;b.disabled=guessed.includes(c)||wrong>=6||[...word].every(x=>guessed.includes(x));b.onclick=()=>guess(c);area.appendChild(b);});}
+function guess(c){if(guessed.includes(c))return;guessed.push(c);if(!word.includes(c))wrong++;renderWord();renderLetters();const won=[...word].every(x=>guessed.includes(x));const msg=document.getElementById('hangman-message');if(won)msg.textContent='🎉 You got it!';else if(wrong>=6)msg.textContent=`Game over! The word was ${word}.`;else msg.textContent=word.includes(c)?'Good guess!':'Not in the word—try again.';}
+document.getElementById('new-word').onclick=nextWord;
+</script>
+</body>
+</html>
