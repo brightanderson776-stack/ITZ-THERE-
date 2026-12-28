@@ -1,0 +1,30 @@
+ITZ THERE — make the existing website installable on Android
+
+IMPORTANT: Keep your existing index.html. Add the snippets below to it, then upload this package's manifest.json, service-worker.js and icons/ folder to the SAME folder as index.html in the GitHub repository.
+
+1) In index.html, inside <head> (near the theme-color meta tag), add:
+
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/icon-192.png" type="image/png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ITZ THERE">
+<meta name="theme-color" content="#ed3f78">
+
+2) Just BEFORE the closing </body> tag in index.html, add:
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./service-worker.js').catch(function (error) {
+      console.error('ITZ THERE offline setup failed:', error);
+    });
+  });
+}
+</script>
+
+3) Commit the changes to the main branch and wait for GitHub Pages to finish publishing.
+
+4) On your Android phone, open your live GitHub Pages website in Google Chrome. Tap ⋮ (three dots) and choose “Install app” or “Add to Home screen”, then confirm. The exact wording depends on Chrome's version/device.
+
+The app name stays ITZ THERE. This package adds installability and a basic offline cache; it does not publish changes to GitHub automatically. Your website must be served over HTTPS, which GitHub Pages provides.
